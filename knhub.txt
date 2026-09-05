@@ -497,7 +497,9 @@ button.MouseButton1Click:Connect(function()
 	):Play()
 
 	-- Copy
-	setclipboard(SCRIPT_LINK)
+	if setclipboard then
+    setclipboard(SCRIPT_LINK)
+end
 
 	-- Change text
 	buttonText.Text = "LINK COPIED!"
