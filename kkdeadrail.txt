@@ -1,1 +1,311 @@
 
+--[[
+    KK // SILVER EDITION
+    Original PHANTOM UI modified
+]]
+
+local LINK = "https://1drv.ms/f/c/483e7ba0d40a851b/IgCdkSgtayc4TaLMU-eF9HmPAarKTAf6cAF0GXtXK2kpNpI?e=IAkqZG"
+
+local guiParent = game:GetService("CoreGui")
+
+-- SILVER THEME
+local C = {
+    bg = Color3.fromRGB(18, 18, 20),
+    panel = Color3.fromRGB(28, 28, 32),
+    panelLight = Color3.fromRGB(34, 34, 38),
+    border = Color3.fromRGB(210, 210, 220),
+    red = Color3.fromRGB(225, 225, 232),
+    redDark = Color3.fromRGB(155, 155, 168),
+    white = Color3.fromRGB(235, 235, 240),
+    dim = Color3.fromRGB(120, 120, 130),
+    yellow = Color3.fromRGB(220, 180, 60),
+    green = Color3.fromRGB(70, 200, 100),
+    blue = Color3.fromRGB(80, 140, 220),
+}
+
+-- Clipboard
+local function copyToClipboard(text)
+    if setclipboard then
+        setclipboard(text)
+        return true
+    end
+
+    if toclipboard then
+        toclipboard(text)
+        return true
+    end
+
+    if syn and syn.write_clipboard then
+        syn.write_clipboard(text)
+        return true
+    end
+
+    if clipboard and clipboard.set then
+        clipboard.set(text)
+        return true
+    end
+
+    return false
+end
+
+-- UI FUNCTIONS
+local function corner(inst, radius)
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, radius or 6)
+    c.Parent = inst
+    return c
+end
+
+local function stroke(inst, color, thickness)
+    local s = Instance.new("UIStroke")
+    s.Color = color or C.border
+    s.Thickness = thickness or 1
+    s.Parent = inst
+    return s
+end
+
+local function label(parent, props)
+    local l = Instance.new("TextLabel")
+    l.BackgroundTransparency = 1
+    l.Font = Enum.Font.Code
+    l.TextColor3 = C.white
+    l.TextXAlignment = Enum.TextXAlignment.Left
+    l.TextYAlignment = Enum.TextYAlignment.Center
+
+    for k, v in pairs(props) do
+        l[k] = v
+    end
+
+    l.Parent = parent
+    return l
+end
+
+local function button(parent, props)
+    local b = Instance.new("TextButton")
+    b.AutoButtonColor = true
+    b.Font = Enum.Font.Code
+    b.TextColor3 = C.white
+    b.Text = ""
+
+    for k, v in pairs(props) do
+        b[k] = v
+    end
+
+    b.Parent = parent
+    return b
+end
+
+-- REMOVE OLD GUI
+local old = guiParent:FindFirstChild("KK")
+if old then
+    old:Destroy()
+end
+
+-- MAIN GUI
+local screen = Instance.new("ScreenGui")
+screen.Name = "KK"
+screen.ResetOnSpawn = false
+screen.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+screen.Parent = guiParent
+
+-- ROOT
+local root = Instance.new("Frame")
+root.Name = "Root"
+root.AnchorPoint = Vector2.new(0.5, 0.5)
+root.Position = UDim2.new(0.5, 0, 0.5, 0)
+root.Size = UDim2.new(0, 420, 0, 300)
+root.BackgroundColor3 = C.bg
+root.BackgroundTransparency = 0.05
+root.BorderSizePixel = 0
+root.Parent = screen
+
+corner(root, 8)
+stroke(root, C.border, 1.5)
+
+-- HEADER
+local header = Instance.new("Frame")
+header.Name = "Header"
+header.Size = UDim2.new(1, 0, 0, 44)
+header.BackgroundTransparency = 1
+header.Parent = root
+
+label(header, {
+    Size = UDim2.new(1, -100, 1, 0),
+    Position = UDim2.new(0, 14, 0, 0),
+    Text = "◆  •  KK",
+    TextSize = 15,
+    Font = Enum.Font.GothamBold,
+})
+
+local classified = button(header, {
+    Size = UDim2.new(0, 88, 0, 22),
+    Position = UDim2.new(1, -108, 0.5, -11),
+    BackgroundColor3 = C.redDark,
+    Text = "CLASSIFIED",
+    TextSize = 11,
+})
+corner(classified, 4)
+
+local closeBtn = button(header, {
+    Size = UDim2.new(0, 18, 0, 18),
+    Position = UDim2.new(1, -26, 0.5, -9),
+    BackgroundColor3 = C.red,
+    Text = "X",
+    TextSize = 10,
+})
+corner(closeBtn, 3)
+
+closeBtn.MouseButton1Click:Connect(function()
+    screen:Destroy()
+end)
+
+local headerLine = Instance.new("Frame")
+headerLine.Size = UDim2.new(1, -24, 0, 1)
+headerLine.Position = UDim2.new(0, 12, 0, 44)
+headerLine.BackgroundColor3 = C.border
+headerLine.BorderSizePixel = 0
+headerLine.Parent = root
+
+-- MAIN CONTENT
+local banner = Instance.new("Frame")
+banner.Size = UDim2.new(1, -24, 0, 64)
+banner.Position = UDim2.new(0, 12, 0, 58)
+banner.BackgroundColor3 = C.panel
+banner.BorderSizePixel = 0
+banner.Parent = root
+corner(banner, 6)
+
+label(banner, {
+    Size = UDim2.new(1, -16, 0, 22),
+    Position = UDim2.new(0, 12, 0, 12),
+    Text = "◆  KK SYSTEM",
+    TextSize = 16,
+    Font = Enum.Font.GothamBold,
+})
+
+label(banner, {
+    Size = UDim2.new(1, -16, 0, 18),
+    Position = UDim2.new(0, 12, 0, 36),
+    Text = "System successfully loaded",
+    TextSize = 11,
+    TextColor3 = C.dim,
+})
+
+-- STATUS
+local status = Instance.new("Frame")
+status.Size = UDim2.new(1, -24, 0, 42)
+status.Position = UDim2.new(0, 12, 0, 134)
+status.BackgroundColor3 = C.panelLight
+status.BorderSizePixel = 0
+status.Parent = root
+corner(status, 5)
+
+label(status, {
+    Size = UDim2.new(1, -16, 1, 0),
+    Position = UDim2.new(0, 10, 0, 0),
+    Text = "●  STATUS: READY",
+    TextSize = 12,
+    TextColor3 = C.green,
+})
+
+-- COPY LINK
+local copyBtn = button(root, {
+    Size = UDim2.new(1, -24, 0, 42),
+    Position = UDim2.new(0, 12, 0, 190),
+    BackgroundColor3 = C.redDark,
+    Text = "  COPY LINK",
+    TextSize = 14,
+    Font = Enum.Font.GothamBold,
+})
+corner(copyBtn, 6)
+stroke(copyBtn, C.red, 1)
+
+copyBtn.MouseButton1Click:Connect(function()
+    local ok = copyToClipboard(LINK)
+
+    if ok then
+        copyBtn.Text = "  ✓  COPIED!"
+        copyBtn.BackgroundColor3 = C.green
+    else
+        copyBtn.Text = "  !  CLIPBOARD UNAVAILABLE"
+        copyBtn.BackgroundColor3 = C.yellow
+    end
+
+    task.delay(1.5, function()
+        if copyBtn.Parent then
+            copyBtn.Text = "  COPY LINK"
+            copyBtn.BackgroundColor3 = C.redDark
+        end
+    end)
+
+    print("[KK] Link:", LINK, ok and "(clipboard)" or "(clipboard unavailable)")
+end)
+
+-- FOOTER
+local footer = Instance.new("Frame")
+footer.Size = UDim2.new(1, -24, 0, 20)
+footer.Position = UDim2.new(0, 12, 1, -28)
+footer.BackgroundTransparency = 1
+footer.Parent = root
+
+label(footer, {
+    Size = UDim2.new(0.5, 0, 1, 0),
+    Text = "KK v1.0",
+    TextSize = 10,
+    TextColor3 = C.dim,
+})
+
+local timeLabel = label(footer, {
+    Size = UDim2.new(0.5, 0, 1, 0),
+    Position = UDim2.new(0.5, 0, 0, 0),
+    Text = "◆ 00:00:00 UTC",
+    TextSize = 10,
+    TextColor3 = C.dim,
+    TextXAlignment = Enum.TextXAlignment.Right,
+})
+
+task.spawn(function()
+    while screen.Parent do
+        timeLabel.Text = "◆ " .. os.date("!%H:%M:%S") .. " UTC"
+        task.wait(1)
+    end
+end)
+
+-- DRAG WINDOW
+local dragging = false
+local dragStart
+local startPos
+
+header.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+    or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPos = root.Position
+    end
+end)
+
+header.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+    or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = false
+    end
+end)
+
+header.InputChanged:Connect(function(input)
+    if dragging and (
+        input.UserInputType == Enum.UserInputType.MouseMovement
+        or input.UserInputType == Enum.UserInputType.Touch
+    ) then
+        local delta = input.Position - dragStart
+
+        root.Position = UDim2.new(
+            startPos.X.Scale,
+            startPos.X.Offset + delta.X,
+            startPos.Y.Scale,
+            startPos.Y.Offset + delta.Y
+        )
+    end
+end)
+
+print("[KK] Silver Edition loaded successfully.")
